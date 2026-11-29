@@ -22,7 +22,9 @@
 //     window in backtest) at ~$0.15 of fees/slippage per cycle. The
 //     cycles are signal-free on purpose: selling "spikes" and rebuying
 //     "dips" tested worse than doing nothing, because 1-minute spikes
-//     keep running and the rebuy lands higher.
+//     keep running and the rebuy lands higher. A cycle is never started
+//     (and a pending buy-back never executed) once the exit phase has
+//     begun: rebuying there would just be sold off again a bar later.
 //   * No stop-loss, no take-profit, no leverage, no short. The dev
 //     window's max drawdown for this bot is ~2.4%, far under the 25%
 //     guardrail.
@@ -99,9 +101,12 @@ await runBars({
       }
     }
 
-    // 1) A guardrail buy-back decided on the previous bar.
+    // 1) A guardrail buy-back decided on the previous bar. Never rebuy
+    // once the exit phase has begun: the position is being sold off
+    // anyway, so the buy-back would just be sold again a bar later.
     if (pendingBuyback) {
       pendingBuyback = false;
+      if (i >= totalBars - EXIT_SPAN) return [];
       if (state.cash >= MIN_CASH_BUY) {
         const amount = state.cash < CYCLE_VALUE ? state.cash : CYCLE_VALUE;
         cycleSeq += 1;
@@ -167,7 +172,13 @@ await runBars({
     }
 
     // 4) Guardrail cycle: sell ~$110, buy it back on the next bar.
-    if (i >= nextCycle && posValue > 160_000_000n) {
+    // Only start one whose buy-back bar still falls before the exit
+    // phase, so a cycle can never straddle the exit.
+    if (
+      i >= nextCycle &&
+      i + 1 < totalBars - EXIT_SPAN &&
+      posValue > 160_000_000n
+    ) {
       nextCycle = i + CYCLE_EVERY;
       pendingBuyback = true;
       cycleSeq += 1;
