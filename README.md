@@ -1,8 +1,8 @@
 # Tranche Scalper — BTC scalp race bot (make.fun)
 
-[![make.fun](https://make.fun/bounty/btc-race-4h-20261129-1500/badge)](https://make.fun/bounty/btc-race-4h-20261129-1500)
-[![make.fun](https://make.fun/bounty/btc-race-4h-20261129-1500/badge/live)](https://make.fun/bounty/btc-race-4h-20261129-1500)
-[![make.fun](https://make.fun/bounty/btc-race-4h-20261129-1500/badge/score)](https://make.fun/bounty/btc-race-4h-20261129-1500)
+[![make.fun · btc-race-4h-20261129-1500](https://make.fun/badge/btc-race-4h-20261129-1500.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![rank](https://make.fun/badge/btc-race-4h-20261129-1500/bagusin03/btc-race-4h-scalp/rank.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
+[![reward](https://make.fun/badge/btc-race-4h-20261129-1500/bagusin03/btc-race-4h-scalp/reward.svg)](https://make.fun/bounty/btc-race-4h-20261129-1500?utm_source=github&utm_medium=readme&utm_campaign=btc-race-4h-20261129-1500)
 
 Long-only cbBTC/USDC trading bot for the make.fun competition
 `btc-race-4h-20261129-1500` ("BTC scalp race on 1-minute bars", $100,
